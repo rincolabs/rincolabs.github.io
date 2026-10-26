@@ -1,108 +1,96 @@
-const initLazyLoadImages = (selector = "img[data-src], img[loading='lazy']") => {
-  const images = Array.from(document.querySelectorAll(selector));
+const hazorTools = [
+  {
+    image: "/assets/images/hazor-studio-ai-select-subject.webp",
+    alt: "AI subject selection in Hazor Studio",
+    width: 1125,
+    height: 863,
+  },
+  {
+    image: "/assets/images/hazor-studio-ai-remove-background.webp",
+    alt: "Background removal in Hazor Studio",
+    width: 1125,
+    height: 863,
+  },
+  {
+    image: "/assets/images/hazor-studio-upscaling-preview-02.webp",
+    alt: "AI upscaling result in Hazor Studio",
+    width: 600,
+    height: 460,
+  },
+  {
+    image: "/assets/images/hazor-studio-generative-fill-preview-02.webp",
+    alt: "Generative Fill result in Hazor Studio",
+    width: 600,
+    height: 460,
+  },
+  {
+    image: "/assets/images/hazor-studio-ai-workflow-preview-02.webp",
+    alt: "AI editing assistant workflow in Hazor Studio",
+    width: 600,
+    height: 460,
+  },
+];
 
-  if (images.length === 0) {
+const initHazorToolShowcase = () => {
+  const buttons = Array.from(document.querySelectorAll(".hz-tool"));
+  const previewImage = document.querySelector("#hz-preview-image");
+
+  if (buttons.length === 0 || !previewImage) {
     return;
   }
 
-  const loadImage = (image) => {
-    const { src, srcset } = image.dataset;
+  let currentIndex = 0;
+  let timer;
 
-    if (srcset) {
-      image.srcset = srcset;
-      delete image.dataset.srcset;
-    }
+  const show = (index) => {
+    currentIndex = index;
 
-    if (src) {
-      image.src = src;
-      delete image.dataset.src;
-    }
+    buttons.forEach((button, buttonIndex) => {
+      const isActive = buttonIndex === index;
+      const descriptionElement = button.querySelector(".hz-desc");
+      const progressBar = button.parentElement?.querySelector(".hz-bar");
 
-    image.classList.add("is-loaded");
-  };
+      button.setAttribute("aria-pressed", String(isActive));
+      button.style.color = isActive ? "#f2f4f8" : "#7d8598";
 
-  const nativeLazySupported = "loading" in HTMLImageElement.prototype;
-  const observerSupported = "IntersectionObserver" in window;
-
-  if (nativeLazySupported || !observerSupported) {
-    images.forEach((image) => {
-      if (!image.loading) {
-        image.loading = "lazy";
+      if (descriptionElement) {
+        descriptionElement.style.display = isActive ? "block" : "none";
       }
 
-      loadImage(image);
+      if (progressBar) {
+        progressBar.style.display = isActive ? "block" : "none";
+        progressBar.style.animation = "none";
+        void progressBar.offsetWidth;
+        progressBar.style.animation = "hz-progress 7s linear both";
+      }
     });
 
-    return;
-  }
+    const tool = hazorTools[index];
+    previewImage.src = tool.image;
+    previewImage.alt = tool.alt;
+    previewImage.width = tool.width;
+    previewImage.height = tool.height;
+  };
 
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
+  const start = () => {
+    window.clearInterval(timer);
+    timer = window.setInterval(() => {
+      show((currentIndex + 1) % hazorTools.length);
+    }, 7000);
+  };
 
-        loadImage(entry.target);
-        currentObserver.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "200px 0px" },
-  );
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      show(index);
+      start();
+    });
+  });
 
-  images.forEach((image) => observer.observe(image));
+  show(0);
+  start();
 };
 
-initLazyLoadImages();
-
-const headers = document.querySelectorAll(".site-header");
-
-headers.forEach((header) => {
-  const toggle = header.querySelector(".menu-toggle");
-  const nav = header.querySelector(".site-nav");
-
-  if (!toggle || !nav) {
-    return;
-  }
-
-  const closeMenu = () => {
-    nav.classList.remove("is-open");
-    toggle.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open navigation menu");
-  };
-
-  const openMenu = () => {
-    nav.classList.add("is-open");
-    toggle.classList.add("is-open");
-    toggle.setAttribute("aria-expanded", "true");
-    toggle.setAttribute("aria-label", "Close navigation menu");
-  };
-
-  toggle.addEventListener("click", () => {
-    if (nav.classList.contains("is-open")) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!header.contains(event.target)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
-});
+initHazorToolShowcase();
 
 const normalizePlatform = () => {
   const platform =
@@ -128,275 +116,31 @@ const normalizePlatform = () => {
   return "linux";
 };
 
-const detectedPlatform = normalizePlatform();
-const selectedPlatform = detectedPlatform === "macos" ? "linux" : detectedPlatform;
-
-document.querySelectorAll("[data-platform]").forEach((card) => {
-  card.classList.toggle("platform-card-primary", card.dataset.platform === selectedPlatform);
-  card.classList.toggle("is-detected", card.dataset.platform === selectedPlatform);
-});
-
-document.querySelectorAll(".js-os-download-button").forEach((button) => {
-  const platform = detectedPlatform === "macos" ? "macos" : selectedPlatform;
-  const label = button.dataset[`${platform}Label`];
-  const href = button.dataset[`${platform}Href`];
-
-  if (label) {
-    const icon = button.querySelector("[aria-hidden='true']");
-    button.textContent = "";
-
-    if (icon) {
-      button.append(icon, " ");
-    }
-
-    button.append(label);
-  }
-
-  if (href) {
-    button.setAttribute("href", href);
-  }
-});
-
-let activePreviewGroup = [];
-let activePreviewIndex = 0;
-
-const createMediaPreview = () => {
-  const dialog = document.createElement("div");
-  dialog.className = "media-preview";
-  dialog.setAttribute("role", "dialog");
-  dialog.setAttribute("aria-modal", "true");
-  dialog.setAttribute("aria-label", "Image preview");
-  dialog.setAttribute("aria-hidden", "true");
-
-  const backdrop = document.createElement("button");
-  backdrop.className = "media-preview-backdrop";
-  backdrop.type = "button";
-  backdrop.setAttribute("aria-label", "Close image preview");
-
-  const stage = document.createElement("div");
-  stage.className = "media-preview-stage";
-
-  const closeButton = document.createElement("button");
-  closeButton.className = "media-preview-close";
-  closeButton.type = "button";
-  closeButton.setAttribute("aria-label", "Close image preview");
-  closeButton.textContent = "Close";
-
-  const previousButton = document.createElement("button");
-  previousButton.className = "media-preview-button media-preview-button-prev";
-  previousButton.type = "button";
-  previousButton.setAttribute("aria-label", "Previous image");
-  previousButton.textContent = "<";
-
-  const image = document.createElement("img");
-  image.className = "media-preview-image";
-  image.alt = "";
-
-  const nextButton = document.createElement("button");
-  nextButton.className = "media-preview-button media-preview-button-next";
-  nextButton.type = "button";
-  nextButton.setAttribute("aria-label", "Next image");
-  nextButton.textContent = ">";
-
-  const dots = document.createElement("div");
-  dots.className = "media-preview-dots";
-  dots.setAttribute("aria-label", "Preview images");
-
-  stage.append(closeButton, previousButton, image, nextButton, dots);
-  dialog.append(backdrop, stage);
-  document.body.append(dialog);
-
-  return {
-    closeButton,
-    dialog,
-    dots,
-    image,
-    nextButton,
-    previousButton,
-  };
-};
-
-let mediaPreview = null;
-
-const closeMediaPreview = () => {
-  if (!mediaPreview || !mediaPreview.dialog.classList.contains("is-open")) {
-    return;
-  }
-
-  mediaPreview.dialog.classList.remove("is-open");
-  mediaPreview.dialog.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("media-preview-open");
-};
-
-const renderMediaPreview = () => {
-  if (!mediaPreview || activePreviewGroup.length === 0) {
-    return;
-  }
-
-  activePreviewIndex =
-    (activePreviewIndex + activePreviewGroup.length) % activePreviewGroup.length;
-  const currentItem = activePreviewGroup[activePreviewIndex];
-  mediaPreview.image.src = currentItem.src;
-  mediaPreview.image.alt = currentItem.alt || "Image preview";
-
-  const hasMultipleItems = activePreviewGroup.length > 1;
-  mediaPreview.previousButton.hidden = !hasMultipleItems;
-  mediaPreview.nextButton.hidden = !hasMultipleItems;
-  mediaPreview.dots.hidden = !hasMultipleItems;
-  mediaPreview.dots.replaceChildren(
-    ...activePreviewGroup.map((item, index) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = index === activePreviewIndex ? "is-active" : "";
-      dot.setAttribute("aria-label", item.alt || `Show image ${index + 1}`);
-      dot.setAttribute("aria-current", index === activePreviewIndex ? "true" : "false");
-      dot.addEventListener("click", () => {
-        activePreviewIndex = index;
-        renderMediaPreview();
-        item.showSlide?.(index);
-      });
-      return dot;
-    }),
+const initHazorOsDownload = () => {
+  const buttons = Array.from(
+    document.querySelectorAll(".js-os-download-button"),
   );
 
-  currentItem.showSlide?.(activePreviewIndex);
-};
-
-const showMediaPreview = (group, index) => {
-  if (!mediaPreview) {
-    mediaPreview = createMediaPreview();
-    mediaPreview.closeButton.addEventListener("click", closeMediaPreview);
-    mediaPreview.dialog
-      .querySelector(".media-preview-backdrop")
-      ?.addEventListener("click", closeMediaPreview);
-    mediaPreview.previousButton.addEventListener("click", () => {
-      activePreviewIndex -= 1;
-      renderMediaPreview();
-    });
-    mediaPreview.nextButton.addEventListener("click", () => {
-      activePreviewIndex += 1;
-      renderMediaPreview();
-    });
-  }
-
-  activePreviewGroup = group;
-  activePreviewIndex = index;
-  renderMediaPreview();
-  document.body.classList.add("media-preview-open");
-  mediaPreview.dialog.classList.add("is-open");
-  mediaPreview.dialog.setAttribute("aria-hidden", "false");
-  mediaPreview.closeButton.focus();
-};
-
-document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-  const track = carousel.querySelector(".media-carousel-track");
-  const slides = carousel.querySelectorAll(".media-carousel-slide");
-  const previousButton = carousel.querySelector("[data-carousel-prev]");
-  const nextButton = carousel.querySelector("[data-carousel-next]");
-  const dots = carousel.querySelectorAll("[data-carousel-dot]");
-  let currentIndex = 0;
-
-  if (!track || slides.length === 0) {
+  if (buttons.length === 0) {
     return;
   }
 
-  const showSlide = (index) => {
-    currentIndex = (index + slides.length) % slides.length;
-    track.style.setProperty("--carousel-index", currentIndex);
+  const platform = normalizePlatform();
 
-    dots.forEach((dot, dotIndex) => {
-      const isActive = dotIndex === currentIndex;
-      dot.classList.toggle("is-active", isActive);
-      dot.setAttribute("aria-current", isActive ? "true" : "false");
-    });
-  };
+  buttons.forEach((button) => {
+    const label = button.dataset[`${platform}Label`];
 
-  previousButton?.addEventListener("click", () => {
-    showSlide(currentIndex - 1);
-  });
+    if (label) {
+      const icon = button.querySelector("[aria-hidden='true']");
+      button.textContent = "";
 
-  nextButton?.addEventListener("click", () => {
-    showSlide(currentIndex + 1);
-  });
-
-  dots.forEach((dot, dotIndex) => {
-    dot.addEventListener("click", () => {
-      showSlide(dotIndex);
-    });
-  });
-
-  const carouselPreviewItems = Array.from(slides)
-    .map((slide, slideIndex) => {
-      const image = slide.querySelector("img");
-
-      if (!image) {
-        return null;
+      if (icon) {
+        button.append(icon, " ");
       }
 
-      image.classList.add("media-preview-trigger");
-      image.tabIndex = 0;
-      image.setAttribute("role", "button");
-      image.setAttribute("aria-label", `Open image preview: ${image.alt}`);
-
-      const item = {
-        alt: image.alt,
-        showSlide,
-        src: image.currentSrc || image.src,
-      };
-
-      image.addEventListener("click", () => {
-        showMediaPreview(carouselPreviewItems, slideIndex);
-      });
-
-      image.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          showMediaPreview(carouselPreviewItems, slideIndex);
-        }
-      });
-
-      return item;
-    })
-    .filter(Boolean);
-
-  showSlide(0);
-});
-
-document.querySelectorAll(".product-image-hero img, .wide-media-row img").forEach((image) => {
-  image.classList.add("media-preview-trigger");
-  image.tabIndex = 0;
-  image.setAttribute("role", "button");
-  image.setAttribute("aria-label", `Open image preview: ${image.alt}`);
-
-  const imagePreviewItem = {
-    alt: image.alt,
-    src: image.currentSrc || image.src,
-  };
-
-  image.addEventListener("click", () => {
-    showMediaPreview([imagePreviewItem], 0);
-  });
-
-  image.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      showMediaPreview([imagePreviewItem], 0);
+      button.append(label);
     }
   });
-});
+};
 
-document.addEventListener("keydown", (event) => {
-  if (!mediaPreview || !mediaPreview.dialog.classList.contains("is-open")) {
-    return;
-  }
-
-  if (event.key === "Escape") {
-    closeMediaPreview();
-  } else if (event.key === "ArrowLeft" && activePreviewGroup.length > 1) {
-    activePreviewIndex -= 1;
-    renderMediaPreview();
-  } else if (event.key === "ArrowRight" && activePreviewGroup.length > 1) {
-    activePreviewIndex += 1;
-    renderMediaPreview();
-  }
-});
+initHazorOsDownload();

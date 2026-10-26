@@ -8,7 +8,7 @@
       name="description"
       content="Rincolabs builds professional open source software for Linux with a focus on performance, openness and long-term sustainability."
     />
-    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="theme-color" content="#06080d" />
     <meta name="author" content="Rincolabs" />
     <meta
       name="keywords"
@@ -19,27 +19,45 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rincolabs" />
-    <meta property="og:title" content="Rincolabs — Professional Open Source Software for Linux" />
+    <meta
+      property="og:title"
+      content="Rincolabs — Professional Open Source Software for Linux"
+    />
     <meta
       property="og:description"
       content="Rincolabs builds professional open source software for Linux with a focus on performance, openness and long-term sustainability."
     />
     <meta property="og:url" content="https://rincolabs.org/" />
-    <meta property="og:image" content="https://rincolabs.org/assets/images/logo.png" />
+    <meta
+      property="og:image"
+      content="https://rincolabs.org/assets/images/logo.png"
+    />
     <meta property="og:image:alt" content="Rincolabs" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rincolabs — Professional Open Source Software for Linux" />
+    <meta
+      name="twitter:title"
+      content="Rincolabs — Professional Open Source Software for Linux"
+    />
     <meta
       name="twitter:description"
       content="Rincolabs builds professional open source software for Linux with a focus on performance, openness and long-term sustainability."
     />
-    <meta name="twitter:image" content="https://rincolabs.org/assets/images/logo.png" />
+    <meta
+      name="twitter:image"
+      content="https://rincolabs.org/assets/images/logo.png"
+    />
 
     <link rel="icon" href="./assets/images/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+    />
     <link rel="stylesheet" href="./assets/css/styles.css" />
 
     <script type="application/ld+json">
@@ -64,178 +82,445 @@
     </script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Rincolabs home">
-        <img
-          src="./assets/images/logo.webp"
-          alt="Rincolabs"
-          width="500"
-          height="181"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#mission">Mission</a>
-        <a href="#projects">Projects</a>
-        <a href="#principles">Principles</a>
-        <a href="#sponsor">Sponsor</a>
-      </nav>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <a class="button button-sponsor header-action" href="https://github.com/sponsors/allanesquina" target="_blank" rel="noopener">Donate</a>
-    </header>
-
-    <main id="top">
-      <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="eyebrow">Linux first.</p>
-          <h1 id="hero-title">Open source software for Linux.</h1>
-          <p class="hero-copy">
-            Rincolabs builds Linux-first tools with a focus on openness 
-            and long-term sustainability.
-          </p>
-          <div class="actions">
-            <a class="button button-sponsor" href="https://github.com/sponsors/allanesquina" target="_blank" rel="noopener">Sponsor the mission</a>
-            <a class="button button-secondary" href="https://github.com/rincolabs/" target="_blank" rel="noopener">View on GitHub</a>
+    <div id="top" class="rl u-001">
+      <header class="u-002">
+        <div class="u-003">
+          <a href="#top" aria-label="RincoLabs, back to top" class="u-004">
+            <img
+              class="brand-logo"
+              src="./assets/images/logo.webp"
+              alt="Rincolabs"
+              width="500"
+              height="181"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </a>
+          <nav aria-label="Primary" class="u-005">
+            <a class="rl-link u-006" href="#mission">Mission</a>
+            <a class="rl-link u-006" href="#projects">Projects</a>
+            <a class="rl-link u-006" href="#principles">Principles</a>
+            <a class="rl-link u-006" href="#sponsor">Sponsor</a>
+          </nav>
+          <div class="u-007">
+            <a
+              class="rl-ghost u-008"
+              href="https://github.com/rincolabs/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub<svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path></svg
+            ></a>
+            <a
+              class="rl-btn u-009"
+              href="https://github.com/sponsors/allanesquina"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Donate</a
+            >
           </div>
         </div>
-      </section>
+      </header>
 
-      <section class="section-shell split-section" id="mission" aria-labelledby="mission-title">
-        <div>
-          <p class="section-kicker">Mission</p>
-          <h2 id="mission-title">Built for a platform that deserves better tools.</h2>
-        </div>
-        <div class="section-copy">
-          <p>
-            Linux is a serious platform for creators, developers and professionals.
-            Rincolabs exists to build high-quality open source software that treats
-            Linux as a first-class environment, not an afterthought.
-          </p>
-        </div>
-        <div class="card-grid" aria-label="Mission pillars">
-          <article class="info-card">
-            <h3>Linux-first</h3>
-            <p>Designed and tested with Linux as the primary platform.</p>
-          </article>
-          <article class="info-card">
-            <h3>Open source</h3>
-            <p>Transparent development, community collaboration and long-term access.</p>
-          </article>
-          <article class="info-card">
-            <h3>Professional-grade</h3>
-            <p>Focused on performance, reliability and maintainable architecture.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-shell projects-section" id="projects" aria-labelledby="projects-title">
-        <p class="section-kicker">Projects</p>
-        <h2 id="projects-title">Projects in progress.</h2>
-        <p>
-          Rincolabs is preparing solid Linux-first tools with open development,
-          sustainable and maintenance.
-        </p>
-        <article class="project-card">
-          <div>
-            <h3>Hazor Studio</h3>
-            <p>
-              Linux-first raster image editor built around layers, masks, precision
-              tools, performance and AI-assisted workflows.
+      <main>
+        <section aria-labelledby="rl-hero-title" class="u-010">
+          <div aria-hidden="true" class="u-011">
+            <div class="u-012"></div>
+          </div>
+          <div class="u-013">
+            <p class="rl-in u-014">Linux first.</p>
+            <h1 id="rl-hero-title" class="rl-in u-015">
+              Open source software <span class="rl-grad">for Linux.</span>
+            </h1>
+            <p class="rl-in u-016">
+              Harnessing the power of AI to expand the Linux software ecosystem
+              with modern, open-source desktop applications. 
             </p>
-            <div class="badge-row" aria-label="Project tags">
-              <span>Linux First</span>
-              <span>Open Source</span>
-              <span>Image Editor</span>
-              <span>AI-assisted</span>
+            <div class="rl-in u-017">
+              <a
+                class="rl-btn u-018"
+                href="https://github.com/sponsors/allanesquina"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Sponsor the mission</a
+              >
+              <a
+                class="rl-ghost u-019"
+                href="https://github.com/rincolabs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View on GitHub<svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17L17 7"></path>
+                  <path d="M8 7h9v9"></path></svg
+              ></a>
             </div>
           </div>
-          <a class="button button-secondary" href="/projects/hazor-studio/">View project</a>
-        </article>
-      </section>
+        </section>
 
-      <section class="section-shell" id="principles" aria-labelledby="principles-title">
-        <p class="section-kicker">Principles</p>
-        <h2 id="principles-title">Our principles</h2>
-        <ul class="principles-list">
-          <li>
-            <span aria-hidden="true"></span>
-            <p>Native experience before cross-platform compromise.</p>
-          </li>
-          <li>
-            <span aria-hidden="true"></span>
-            <p>Sustainable open source development.</p>
-          </li>
-          <li>
-            <span aria-hidden="true"></span>
-            <p>Clean architecture and long-term maintainability.</p>
-          </li>
-          <li>
-            <span aria-hidden="true"></span>
-            <p>Tools built for real workflows.</p>
-          </li>
-          <li>
-            <span aria-hidden="true"></span>
-            <p>Community trust over platform lock-in.</p>
-          </li>
-        </ul>
-      </section>
+        <section id="mission" aria-labelledby="rl-mission-title" class="u-020">
+          <div class="u-021">
+            <div class="rl-rv u-022">
+              <div>
+                <p class="u-014">Mission</p>
+                <h2 id="rl-mission-title" class="u-023">
+                  Built for a platform that
+                  <span class="rl-grad">deserves better tools.</span>
+                </h2>
+              </div>
+              <p class="u-024">
+                Linux is a serious platform for creators, developers and
+                professionals. RincoLabs builds high-quality open source
+                software that treats it as a first-class environment, never an
+                afterthought.
+              </p>
+            </div>
+            <div class="rl-rv u-025">
+              <div class="rl-card u-026">
+                <span class="u-027"
+                  ><svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+                    <path d="M8 21h8M12 17v4"></path></svg
+                ></span>
+                <h3 class="u-028">Linux-first</h3>
+                <p class="u-029">
+                  Designed and tested with Linux as the primary platform, from
+                  the first line of code.
+                </p>
+              </div>
+              <div class="rl-card u-026">
+                <span class="u-027"
+                  ><svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 6l-6 6 6 6"></path>
+                    <path d="M16 6l6 6-6 6"></path></svg
+                ></span>
+                <h3 class="u-028">Open source</h3>
+                <p class="u-029">
+                  Transparent development, community collaboration and access
+                  that lasts.
+                </p>
+              </div>
+              <div class="rl-card u-026">
+                <span class="u-027"
+                  ><svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path>
+                    <path d="M9 12l2 2 4-4"></path></svg
+                ></span>
+                <h3 class="u-028">Professional-grade</h3>
+                <p class="u-029">
+                  Focused on performance, reliability and an architecture built
+                  to be maintained.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
+        <section
+          id="projects"
+          aria-labelledby="rl-projects-title"
+          class="u-030"
+        >
+          <div class="u-021">
+            <div class="rl-rv u-031">
+              <p class="u-014">Projects</p>
+              <h2 id="rl-projects-title" class="u-023">
+                Software made <span class="rl-grad">in the open.</span>
+              </h2>
+              <p class="u-032">
+                Every RincoLabs project is developed publicly, with
+                sustainability and long-term maintenance planned from day one.
+              </p>
+            </div>
+            <article class="rl-card rl-rv u-033">
+              <div class="u-034">
+                <span class="u-035"
+                  ><span class="u-036"></span>Public Beta</span
+                >
+                <h3 class="u-037">Hazor Studio</h3>
+                <p class="u-038">
+                  A native image editor for photographers, designers and digital
+                  artists. Layers, masks and precision tools, an expressive
+                  brush engine and AI on the providers you choose.
+                </p>
+                <ul aria-label="Hazor Studio highlights" class="u-039">
+                  <li class="u-040">Linux first</li>
+                  <li class="u-040">Open source</li>
+                  <li class="u-040">Image editor</li>
+                  <li class="u-040">AI-assisted</li>
+                </ul>
+                <div class="u-041">
+                  <a class="rl-btn u-042" href="/projects/hazor-studio/"
+                    >Explore Hazor Studio<svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="M13 6l6 6-6 6"></path></svg
+                  ></a>
+                  <a
+                    class="rl-ghost u-043"
+                    href="https://github.com/rincolabs/hazor-studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source code</a
+                  >
+                </div>
+              </div>
+              <figure class="rl-ph rl-media-frame u-044">
+                <img
+                  class="showcase-image"
+                  src="./assets/images/001.webp"
+                  alt="Hazor Studio workspace showing the brush engine and editing canvas"
+                  width="1878"
+                  height="1058"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </article>
+          </div>
+        </section>
 
-      <section class="sponsor section-shell" id="sponsor" aria-labelledby="sponsor-title">
-        <div class="sponsor-intro">
-          <p class="section-kicker">Sponsor</p>
-          <h2 id="sponsor-title">Help fund open source software for Linux.</h2>
-          <p>
-            Sponsorship helps Rincolabs dedicate time to development, documentation,
-            testing, packaging and long-term maintenance. Supporting the project means
-            supporting a healthier Linux software ecosystem.
-          </p>
-          <div class="actions">
-            <a class="button button-sponsor" href="https://github.com/sponsors/allanesquina" target="_blank" rel="noopener">GitHub Sponsors</a>
+        <section
+          id="principles"
+          aria-labelledby="rl-principles-title"
+          class="u-020"
+        >
+          <div class="u-045">
+            <div class="rl-rv">
+              <p class="u-014">Principles</p>
+              <h2 id="rl-principles-title" class="u-023">
+                What we <span class="rl-grad">hold to.</span>
+              </h2>
+            </div>
+            <ol class="rl-rv u-046">
+              <li class="u-047">
+                <span class="u-048">01</span
+                ><span class="rl-display u-049"
+                  >Native experience before cross-platform compromise.</span
+                >
+              </li>
+              <li class="u-047">
+                <span class="u-048">02</span
+                ><span class="rl-display u-049"
+                  >Sustainable open source development.</span
+                >
+              </li>
+              <li class="u-047">
+                <span class="u-048">03</span
+                ><span class="rl-display u-049"
+                  >Clean architecture and long-term maintainability.</span
+                >
+              </li>
+              <li class="u-047">
+                <span class="u-048">04</span
+                ><span class="rl-display u-049"
+                  >Tools built for real workflows.</span
+                >
+              </li>
+              <li class="u-047">
+                <span class="u-048">05</span
+                ><span class="rl-display u-049"
+                  >Community trust over platform lock-in.</span
+                >
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="sponsor" aria-labelledby="rl-sponsor-title" class="u-030">
+          <div class="u-021">
+            <div class="rl-rv u-050">
+              <div aria-hidden="true" class="u-051"></div>
+              <div class="u-052">
+                <div>
+                  <p class="u-053">Sponsor</p>
+                  <h2 id="rl-sponsor-title" class="u-054">
+                    Fund the future of Linux software.
+                  </h2>
+                </div>
+                <div class="u-055">
+                  <p class="u-056">
+                    Sponsorship pays for the time behind every release:
+                    development, documentation, testing, packaging and long-term
+                    maintenance.
+                  </p>
+                  <div class="u-057">
+                    <a
+                      class="rl-btn u-058"
+                      href="https://github.com/sponsors/allanesquina"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"
+                        ></path></svg
+                      >Become a sponsor</a
+                    >
+                    <a
+                      class="rl-ghost u-059"
+                      href="https://github.com/rincolabs/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="u-060">
+                <div class="u-061">
+                  <h3 class="u-062">Linux-first software</h3>
+                  <p class="u-063">
+                    Back tools that treat Linux as the main platform.
+                  </p>
+                </div>
+                <div class="u-061">
+                  <h3 class="u-062">Faster development</h3>
+                  <p class="u-063">
+                    More time on the features people are waiting for.
+                  </p>
+                </div>
+                <div class="u-061">
+                  <h3 class="u-062">Better releases</h3>
+                  <p class="u-063">
+                    Clearer documentation, testing and packaging.
+                  </p>
+                </div>
+                <div class="u-061">
+                  <h3 class="u-062">Long-term maintenance</h3>
+                  <p class="u-063">
+                    Software that stays supported for years, not months.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="u-064">
+        <div class="u-021">
+          <div class="u-065">
+            <div class="u-066">
+              <a href="#top" aria-label="RincoLabs, back to top" class="u-004">
+                <img
+                  class="brand-logo"
+                  src="./assets/images/logo.webp"
+                  alt="Rincolabs"
+                  width="500"
+                  height="181"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <p class="u-067">Linux first. Open source software for Linux.</p>
+            </div>
+            <nav aria-label="Organization" class="u-068">
+              <span class="u-069">RincoLabs</span>
+              <a class="rl-link u-070" href="#mission">Mission</a>
+              <a class="rl-link u-070" href="#principles">Principles</a>
+              <a class="rl-link u-070" href="#sponsor">Sponsor</a>
+            </nav>
+            <nav aria-label="Projects" class="u-068">
+              <span class="u-069">Projects</span>
+              <a class="rl-link u-070" href="/projects/hazor-studio/"
+                >Hazor Studio</a
+              >
+            </nav>
+            <nav aria-label="Community" class="u-068">
+              <span class="u-069">Community</span>
+              <a
+                class="rl-link u-070"
+                href="https://github.com/rincolabs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub</a
+              >
+              <a
+                class="rl-link u-070"
+                href="https://github.com/sponsors/allanesquina"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Sponsors</a
+              >
+            </nav>
+          </div>
+          <div class="u-071">
+            <span>© 2026 RincoLabs</span>
+            <span>Open source software for Linux.</span>
           </div>
         </div>
-        <div class="benefit-grid" aria-label="Sponsor benefits">
-          <article class="benefit-card">
-            <h3>Support Linux-first software</h3>
-          </article>
-          <article class="benefit-card">
-            <h3>Help accelerate development</h3>
-          </article>
-          <article class="benefit-card">
-            <h3>Enable better documentation and releases</h3>
-          </article>
-          <article class="benefit-card">
-            <h3>Fund long-term maintenance</h3>
-          </article>
-        </div>
-      </section>
+      </footer>
+    </div>
 
-    </main>
-
-    <footer class="site-footer">
-      <div>
-        <a class="footer-brand" href="#top">Rincolabs</a>
-        <p>Linux first.</p>
-      </div>
-      <nav aria-label="Footer navigation">
-        <a href="https://github.com/rincolabs/" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/sponsors/allanesquina" target="_blank" rel="noopener">Sponsor</a>
-      </nav>
-      <p class="copyright">© 2026 Rincolabs. Open source software for Linux.</p>
-    </footer>
-    <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/app.js" defer></script>
   </body>
 </html>
