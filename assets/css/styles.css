@@ -477,6 +477,123 @@ a:hover {
   height: 100%;
   object-fit: cover;
 }
+.js-hz-image-viewer {
+  cursor: zoom-in;
+}
+.js-hz-image-viewer:focus-visible {
+  outline: 2px solid var(--a2, #8ab0fa);
+  outline-offset: 4px;
+}
+html.hz-image-viewer-open,
+html.hz-image-viewer-open body {
+  overflow: hidden;
+}
+.hz-image-viewer[hidden] {
+  display: none;
+}
+.hz-image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: rgba(3, 5, 9, 0.98);
+  color: #f2f4f8;
+  font-family: "Instrument Sans", "Helvetica Neue", system-ui, sans-serif;
+}
+.hz-image-viewer,
+.hz-image-viewer * {
+  box-sizing: border-box;
+}
+.hz-image-viewer__viewport {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding:
+    max(72px, calc(env(safe-area-inset-top) + 56px))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  -webkit-overflow-scrolling: touch;
+}
+.hz-image-viewer__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 100%;
+  min-height: 100%;
+}
+.hz-image-viewer__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+}
+.hz-image-viewer.is-actual-size .hz-image-viewer__stage {
+  width: max-content;
+}
+.hz-image-viewer.is-actual-size .hz-image-viewer__image {
+  max-width: none;
+  max-height: none;
+  object-fit: none;
+}
+.hz-image-viewer__controls {
+  position: absolute;
+  z-index: 1;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+.hz-image-viewer__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(160, 180, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(12, 16, 28, 0.88);
+  color: #dce4f5;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.hz-image-viewer__control:hover {
+  border-color: rgba(160, 180, 255, 0.4);
+  background: rgba(25, 32, 52, 0.94);
+  color: #ffffff;
+}
+.hz-image-viewer__control:focus-visible {
+  outline: 2px solid #8ab0fa;
+  outline-offset: 3px;
+}
+.hz-image-viewer__close {
+  width: 42px;
+  padding: 0;
+}
+.hz-image-viewer__close svg {
+  width: 18px;
+  height: 18px;
+}
 .hz-brush-engine-preview.u-120 {
   margin: 0 auto;
 }
@@ -1765,6 +1882,79 @@ a:hover {
   aspect-ratio: 4 / 3;
   border-radius: 22px;
   padding: 28px;
+}
+.hz-neural-flow {
+  margin-top: clamp(64px, 7vw, 104px);
+}
+.hz-neural-flow-note {
+  width: min(100%, 680px);
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(160, 180, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.hz-neural-flow-note > strong {
+  display: block;
+  color: #f2f4f8;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hz-neural-flow-note p {
+  margin: 6px 0 0;
+  color: #a3abbd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hz-neural-flow-note p strong {
+  color: #dce4f5;
+  font-weight: 600;
+}
+.hz-neural-flow-release-link {
+  color: #dce4f5;
+  font-weight: 600;
+  text-decoration-color: rgba(var(--a-rgb), 0.72);
+  text-underline-offset: 3px;
+}
+.hz-neural-flow-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid rgba(var(--a-rgb), 0.3);
+  border-radius: 12px;
+  background: rgba(var(--a-rgb), 0.12);
+  color: #dce4f5;
+  font: inherit;
+  text-decoration: none;
+  text-align: left;
+}
+.hz-neural-flow-download-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 9px;
+  background: rgba(var(--a-rgb), 0.2);
+  color: var(--a2);
+}
+.hz-neural-flow-download-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hz-neural-flow-download-copy small {
+  color: #8f99ad;
+  font-size: 12px;
+  font-weight: 400;
 }
 .u-149 {
   display: flex;
