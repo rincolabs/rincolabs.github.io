@@ -24,7 +24,14 @@ const copyPaths = [
 ];
 
 // HTML files that get minified (paths relative to root, preserved in dist/).
-const htmlPaths = ["index.html", "projects/hazor-studio/index.html"];
+const htmlPaths = [
+  "index.html",
+  "projects/hazor-studio/index.html",
+  "projects/hazor-burn/index.html",
+];
+
+// CSS files that get minified (paths relative to root, preserved in dist/).
+const cssPaths = ["assets/css/styles.css", "assets/css/hazor-burn.css"];
 
 // Modern-browser targets for lightningcss (Chrome/Firefox/Safari/Edge, recent).
 const cssTargets = browserslistToTargets([
@@ -49,19 +56,20 @@ async function copyStatic() {
 }
 
 async function buildCss() {
-  const relIn = "assets/css/styles.css";
-  const src = join(root, relIn);
-  const source = await readFile(src);
-  const { code } = transformCss({
-    filename: relIn,
-    code: source,
-    minify: true,
-    targets: cssTargets,
-  });
-  const dest = join(dist, relIn);
-  await mkdir(dirname(dest), { recursive: true });
-  await writeFile(dest, code);
-  console.log(`  CSS  ${kb(source.length)} -> ${kb(code.length)}`);
+  for (const relIn of cssPaths) {
+    const src = join(root, relIn);
+    const source = await readFile(src);
+    const { code } = transformCss({
+      filename: relIn,
+      code: source,
+      minify: true,
+      targets: cssTargets,
+    });
+    const dest = join(dist, relIn);
+    await mkdir(dirname(dest), { recursive: true });
+    await writeFile(dest, code);
+    console.log(`  CSS  ${kb(source.length)} -> ${kb(code.length)}  ${relIn}`);
+  }
 }
 
 async function buildJs() {

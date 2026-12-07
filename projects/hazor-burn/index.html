@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hazor Burn — GRBL Laser Cutting and Engraving Software</title>
+    <meta
+      name="description"
+      content="Hazor Burn is native desktop software for GRBL laser cutting and engraving: vector design, image prep, CAM, firmware-accurate simulation and machine control on one canvas."
+    />
+    <meta name="theme-color" content="#0e0f10" />
+    <meta name="author" content="Rincolabs" />
+    <meta
+      name="keywords"
+      content="Hazor Burn, laser cutting software, laser engraving software, GRBL software, CNC laser, open source laser software, Rincolabs"
+    />
+    <link rel="canonical" href="https://rincolabs.org/projects/hazor-burn/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rincolabs" />
+    <meta
+      property="og:title"
+      content="Hazor Burn — GRBL Laser Cutting and Engraving Software"
+    />
+    <meta
+      property="og:description"
+      content="Hazor Burn is native desktop software for GRBL laser cutting and engraving: vector design, image prep, CAM, firmware-accurate simulation and machine control on one canvas."
+    />
+    <meta
+      property="og:url"
+      content="https://rincolabs.org/projects/hazor-burn/"
+    />
+    <meta
+      property="og:image"
+      content="https://rincolabs.org/assets/images/logo.png"
+    />
+    <meta property="og:image:alt" content="Rincolabs" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Hazor Burn — GRBL Laser Cutting and Engraving Software"
+    />
+    <meta
+      name="twitter:description"
+      content="Hazor Burn is native desktop software for GRBL laser cutting and engraving: vector design, image prep, CAM, firmware-accurate simulation and machine control on one canvas."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rincolabs.org/assets/images/logo.png"
+    />
+
+    <link rel="icon" href="../../assets/images/favicon-32.png" sizes="32x32" />
+    <link
+      rel="apple-touch-icon"
+      href="../../assets/images/apple-touch-icon.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../../assets/css/hazor-burn.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Hazor Burn",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Laser cutting and engraving software",
+        "operatingSystem": "Linux, Windows",
+        "url": "https://rincolabs.org/projects/hazor-burn/",
+        "description": "Hazor Burn is native desktop software for GRBL laser cutting and engraving: vector design, image prep, CAM, firmware-accurate simulation and machine control on one canvas.",
+        "isAccessibleForFree": true,
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "author": {
+          "@type": "Organization",
+          "name": "Rincolabs",
+          "url": "https://rincolabs.org/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Rincolabs",
+            "item": "https://rincolabs.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hazor Burn",
+            "item": "https://rincolabs.org/projects/hazor-burn/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="hb-page">
+      <header class="hb-header">
+        <nav aria-label="Main" class="hb-nav">
+          <a href="/" aria-label="Rincolabs home" class="hb-brand">
+            <img
+              class="hb-brand-logo"
+              src="../../assets/images/logo.webp"
+              alt="Rincolabs"
+              width="500"
+              height="181"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </a>
+          <div class="hb-nav-links">
+            <a class="hb-nav-link" href="#simulation">Simulation</a>
+            <a class="hb-nav-link" href="#design">Design</a>
+            <a class="hb-nav-link" href="#images">Images</a>
+            <a class="hb-nav-link" href="#machine">Machine</a>
+            <a
+              class="hb-btn-ghost hb-btn-ghost--sm"
+              href="https://github.com/sponsors/allanesquina"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Donate</a
+            >
+            <a class="hb-btn hb-btn--sm" href="#download">Download</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section id="top" aria-labelledby="hb-hero-title" class="hb-hero">
+          <div class="hb-hero-background" aria-hidden="true"></div>
+          <div class="hb-container hb-hero-inner">
+            <div class="hb-hero-top">
+              <h1 id="hb-hero-title" class="hb-h1">
+                <img
+                  class="hb-hero-logo"
+                  src="/assets/images/hazor-burn-logo.webp"
+                  alt="Hazor Burn"
+                  width="500"
+                  height="364"
+                  fetchpriority="high"
+                />
+                From drawing to beam,
+                <span class="hb-accent-text">on one canvas.</span>
+              </h1>
+              <p class="hb-hero-sub">
+                Native desktop software for laser cutting and engraving. Draw
+                vectors, prepare images, plan your toolpaths, simulate with
+                real firmware physics and send to the machine — without
+                switching apps.
+              </p>
+              <div class="hb-actions">
+                <a
+                  class="hb-btn js-os-download-button"
+                  href="#download"
+                  data-linux-label="Download for Linux"
+                  data-windows-label="Download for Windows"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3v12"></path>
+                    <path d="m7 10 5 5 5-5"></path>
+                    <path d="M5 21h14"></path>
+                  </svg>
+                  Download for Linux &amp; Windows
+                </a>
+                <a class="hb-btn-ghost" href="#simulation"
+                  >Explore features</a
+                >
+              </div>
+            </div>
+            <figure class="hb-media">
+              <img
+                class="js-hz-image-viewer"
+                src="../../assets/images/hazor-burn-hero.webp"
+                data-hz-full-src="../../assets/images/hazor-burn-hero.webp"
+                alt="Hazor Burn main workspace showing vector canvas, Operation Flow CAM settings, and layer panel"
+                width="1878"
+                height="1055"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <!-- COMPATIBILITY -->
+        <section aria-label="Compatibility" class="hb-compat">
+          <div class="hb-compat-inner">
+            <span class="hb-compat-label">Works with</span>
+            <div class="hb-compat-list">
+              <span>grbl 1.1</span><span class="hb-compat-sep">|</span
+              ><span>Linux AppImage</span><span>Windows</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 01 SIMULATION -->
+        <section id="simulation" class="hb-section hb-section--tight">
+          <div class="hb-split-row">
+            <div class="hb-split-copy">
+              <span class="hb-eyebrow">01 — Simulation</span>
+              <h2 class="hb-h2">
+                See the job exactly as the machine will run it.
+              </h2>
+              <p class="hb-lede hb-lede--narrow">
+                The preview runs your real G-code through an embedded
+                firmware motion planner — acceleration, junction speeds and
+                lookahead. The time you see is machine time, not a guess.
+              </p>
+            </div>
+            <div class="hb-stats-panel">
+              <div class="hb-stat">
+                <span class="hb-stat-value hb-accent-text">~130 ms</span>
+                <span class="hb-stat-label">to simulate a ~56 s job</span>
+              </div>
+              <div class="hb-stat">
+                <span class="hb-stat-value">16×</span>
+                <span class="hb-stat-label">max timeline playback</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hb-media">
+            <img
+              class="js-hz-image-viewer"
+              src="../../assets/images/hazor-burn-preview.webp"
+              data-hz-full-src="../../assets/images/hazor-burn-preview.webp"
+              alt="Hazor Burn Virtual Machine preview window with wood bed simulation, estimated time, and playback timeline"
+              width="1878"
+              height="1054"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div class="hb-grid hb-grid--300">
+            <div class="hb-card">
+              <span class="hb-card-tag">MODE 1</span>
+              <h3 class="hb-h3 hb-h3--md">Offline Preview</h3>
+              <p class="hb-card-desc">
+                A pre-computed timeline to scrub forward and back and check
+                every segment before the laser fires.
+              </p>
+            </div>
+            <div class="hb-card">
+              <span class="hb-card-tag">MODE 2</span>
+              <h3 class="hb-h3 hb-h3--md">Virtual Machine</h3>
+              <p class="hb-card-desc">
+                Real-time execution on the embedded firmware, animated step
+                by step from the stepper output.
+              </p>
+            </div>
+            <div class="hb-card">
+              <span class="hb-card-tag">MODE 3</span>
+              <h3 class="hb-h3 hb-h3--md">Live Monitor</h3>
+              <p class="hb-card-desc">
+                Follows your physical machine in real time, with no extra
+                polling on the serial line.
+              </p>
+            </div>
+          </div>
+
+          <div class="hb-compare-row">
+            <figure class="hb-compare-media">
+              <img
+                class="hb-compare-image js-hz-image-viewer"
+                src="../../assets/images/hazor-burn-canvas-cam.webp"
+                data-hz-full-src="../../assets/images/hazor-burn-canvas-cam.webp"
+                alt="Hazor Burn canvas in CAM view showing dithered raster preview and red cut outlines"
+                width="986"
+                height="820"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="hb-compare-overlay">
+                <img
+                  class="hb-compare-image js-hz-image-viewer"
+                  src="../../assets/images/hazor-burn-canvas-original.webp"
+                  data-hz-full-src="../../assets/images/hazor-burn-canvas-original.webp"
+                  alt="Hazor Burn canvas in Original view showing full-color artwork and filled vector shapes"
+                  width="986"
+                  height="820"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="hb-compare-handle" aria-hidden="true"></span>
+              </div>
+              <span class="hb-compare-label hb-compare-label--left"
+                >Original</span
+              >
+              <span class="hb-compare-label hb-compare-label--right">CAM</span>
+            </figure>
+            <div class="hb-compare-copy">
+              <h3 class="hb-h3 hb-h3--xl">
+                CAM or Original, one click away
+              </h3>
+              <p class="hb-card-desc">
+                Solid outlines for cuts, dashed for scores, dotted fill for
+                engraving and images shown at the engraving DPI. You always
+                know what each line will become.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 DESIGN -->
+        <section id="design" class="hb-section">
+          <div class="hb-section-head hb-section-head--narrow">
+            <span class="hb-eyebrow">02 — Vector design</span>
+            <h2 class="hb-h2">
+              Tools made for the part that goes on the bed.
+            </h2>
+            <p class="hb-lede">
+              Real vector editing — never a raster mask — with features that
+              handle keychains, signs, tags and batch production.
+            </p>
+          </div>
+
+          <div class="hb-highlight-row">
+            <figure class="hb-media hb-media--highlight">
+              <img
+                class="js-hz-image-viewer"
+                src="../../assets/images/hazor-burn-offset-shapes.webp"
+                data-hz-full-src="../../assets/images/hazor-burn-offset-shapes.webp"
+                alt="Offset Shapes dialog generating a merged outward cut contour around the HazorBurn lettering"
+                width="1200"
+                height="743"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div class="hb-highlight-panel">
+              <span class="hb-card-tag">HIGHLIGHT</span>
+              <h3 class="hb-h3 hb-h3--xl">Smart Offset Shapes</h3>
+              <p class="hb-card-desc">
+                Outlines in millimeters — outside, inside or both — with a
+                live preview.
+              </p>
+              <ul class="hb-arrow-list">
+                <li>
+                  <span aria-hidden="true" class="hb-arrow">→</span
+                  >Overlapping offsets merge: the letters of a name become
+                  one cuttable body
+                </li>
+                <li>
+                  <span aria-hidden="true" class="hb-arrow">→</span
+                  >Direction flips automatically on holes
+                </li>
+                <li>
+                  <span aria-hidden="true" class="hb-arrow">→</span>Open
+                  lines become closed ribbons
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hb-grid hb-grid--270">
+            <div class="hb-card hb-card--sm">
+              <h3 class="hb-h3 hb-h3--sm">Booleans &amp; nodes</h3>
+              <p class="hb-card-desc hb-card-desc--sm">
+                Union, Difference, Intersection, Exclusion, Division, Cut
+                Path, Combine/Break Apart, Pen and Node tools with Bézier
+                curves.
+              </p>
+            </div>
+            <div class="hb-card hb-card--sm">
+              <h3 class="hb-h3 hb-h3--sm">Grid array</h3>
+              <p class="hb-card-desc hb-card-desc--sm">
+                Fills the sheet within the material's usable area. At 0 mm,
+                parts touch edge to edge and share the cut.
+              </p>
+            </div>
+            <div class="hb-card hb-card--sm">
+              <h3 class="hb-h3 hb-h3--sm">Radial array</h3>
+              <p class="hb-card-desc hb-card-desc--sm">
+                Copies along an arc or circle — radial rotation for rosettes
+                or upright text for tags. Every copy inherits its
+                operations, in a single Undo.
+              </p>
+            </div>
+            <div class="hb-card hb-card--sm">
+              <h3 class="hb-h3 hb-h3--sm">Live text in CAM</h3>
+              <p class="hb-card-desc hb-card-desc--sm">
+                Cut or engrave text without converting to curves. Change the
+                font later and the toolpath follows, counters in A, B, O and
+                8 included.
+              </p>
+            </div>
+            <div class="hb-card hb-card--sm">
+              <h3 class="hb-h3 hb-h3--sm">Precise snapping</h3>
+              <p class="hb-card-desc hb-card-desc--sm">
+                Snap to Grid and Snap to Objects: centers, nodes, curves and
+                intersections.
+              </p>
+            </div>
+            <div class="hb-card hb-card--sm">
+              <h3 class="hb-h3 hb-h3--sm">CAD-style groups</h3>
+              <p class="hb-card-desc hb-card-desc--sm">
+                Double-click to edit inside a group without ungrouping.
+                Handles for scale, rotation and skew.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 LESS WASTE -->
+        <section class="hb-section">
+          <div class="hb-section-head hb-section-head--narrow">
+            <span class="hb-eyebrow">03 — Less waste</span>
+            <h2 class="hb-h2">Never burn the same line twice.</h2>
+            <p class="hb-lede">
+              Automatic file cleanup and material tests that save machine
+              time, stock and trial and error.
+            </p>
+          </div>
+          <div class="hb-waste-row">
+            <div class="hb-waste-col">
+              <div class="hb-card">
+                <h3 class="hb-h3 hb-h3--base">Delete Duplicates</h3>
+                <p class="hb-card-desc">
+                  Finds repeated outlines from CAD files — even with a
+                  different start point or reversed direction — and moves
+                  their operations to the outline that stays. Offered right
+                  after import.
+                </p>
+              </div>
+              <div class="hb-card">
+                <h3 class="hb-h3 hb-h3--base">Remove Overlapping Lines</h3>
+                <p class="hb-card-desc">
+                  When parts sit edge to edge, the shared edge is cut only
+                  once — without touching your design's geometry.
+                </p>
+              </div>
+            </div>
+            <div class="hb-test-panel">
+              <div class="hb-test-copy">
+                <span class="hb-card-tag">MATERIAL TEST GENERATOR</span>
+                <h3 class="hb-h3 hb-h3--lg">
+                  Find the right settings on the material itself.
+                </h3>
+                <p class="hb-card-desc">
+                  Test grids of up to 100 cells crossing two parameters —
+                  speed, power, passes or interval — with the labels
+                  engraved right on the piece.
+                </p>
+              </div>
+              <div aria-hidden="true" class="hb-test-grid-wrap">
+                <span>power ↓ · speed →</span>
+                <div class="hb-test-grid">
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.27)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.24)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.22)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.19)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.17)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.14)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.41)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.36)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.32)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.27)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.22)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.17)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.56)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.49)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.41)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.34)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.27)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.19)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.71)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.61)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.51)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.41)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.32)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.22)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.85)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.73)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.61)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.49)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.36)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.24)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 1)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.85)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.71)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.56)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.41)"></div>
+                  <div class="hb-test-cell" style="background: rgba(255, 122, 61, 0.27)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 IMAGES -->
+        <section id="images" class="hb-section">
+          <div class="hb-section-head hb-section-head--narrow">
+            <span class="hb-eyebrow">04 — Images &amp; tracing</span>
+            <h2 class="hb-h2">
+              From photo to engraving
+            </h2>
+          </div>
+          <figure class="hb-media">
+            <img
+              class="js-hz-image-viewer"
+              src="../../assets/images/hazor-burn-prepare-image.webp"
+              data-hz-full-src="../../assets/images/hazor-burn-prepare-image.webp"
+              alt="Prepare Image for Engraving dialog showing error diffusion dithering, tone curve, and histogram"
+              width="1205"
+              height="664"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="hb-grid hb-grid--300">
+            <div class="hb-card">
+              <h3 class="hb-h3 hb-h3--base">Prepare Image</h3>
+              <p class="hb-card-desc">
+                A non-destructive stack: Exposure, Brightness, Contrast,
+                Levels, Curves, Hue/Saturation, Color Balance, Sharpen and
+                Denoise.
+              </p>
+            </div>
+            <div class="hb-card">
+              <h3 class="hb-h3 hb-h3--base">5 modes · 10 dithers</h3>
+              <p class="hb-card-desc">
+                Threshold, Grayscale with per-pixel power in M4, Ordered,
+                Error Diffusion and Newsprint — previewed at the operation's
+                real DPI.
+              </p>
+            </div>
+            <div class="hb-card">
+              <h3 class="hb-h3 hb-h3--base">Live Trace Image</h3>
+              <p class="hb-card-desc">
+                Vectorize by brightness or edges (Canny) with Potrace.
+                Islands and holes come out ready to cut, and the original
+                photo stays for combined engraving.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 IMPORT + 06 CAM -->
+        <section class="hb-two-col">
+          <div class="hb-panel">
+            <span class="hb-eyebrow">05 — Import</span>
+            <h2 class="hb-h2 hb-h2--sm">
+              Open the file and it's already at real scale.
+            </h2>
+            <p class="hb-card-desc">
+              One importer, in millimeters, from the menu or by
+              drag-and-drop.
+            </p>
+            <div class="hb-format-list">
+              <div class="hb-format-row">
+                <span class="hb-format-name">SVG</span>
+                <span class="hb-format-desc"
+                  >Groups, Inkscape layers, subpaths, Bézier curves and fill
+                  rules</span
+                >
+              </div>
+              <div class="hb-format-row">
+                <span class="hb-format-name">DXF</span>
+                <span class="hb-format-desc"
+                  >Layers, $INSUNITS, arcs and exact cubic splines</span
+                >
+              </div>
+              <div class="hb-format-row">
+                <span class="hb-format-name">PDF · AI</span>
+                <span class="hb-format-desc"
+                  >Page crop and rotation, groups and Bézier curves</span
+                >
+              </div>
+            </div>
+            <p class="hb-footnote">
+              Tells you when a file holds text, dimensions, hatches or
+              gradients that aren't cut geometry. Exports SVG in
+              millimeters.
+            </p>
+          </div>
+          <div class="hb-panel">
+            <span class="hb-eyebrow">06 — CAM workflow</span>
+            <h2 class="hb-h2 hb-h2--sm">
+              Cut, Score and Engrave — each in its place.
+            </h2>
+            <div class="hb-badge-row">
+              <span class="hb-cam-badge hb-cam-badge--cut">Cut</span>
+              <span class="hb-cam-badge hb-cam-badge--score">Score</span>
+              <span class="hb-cam-badge hb-cam-badge--engrave"
+                >Engrave: Line · Fill · Fill Offset · Image Raster</span
+              >
+            </div>
+            <ul class="hb-arrow-list hb-arrow-list--sm">
+              <li>
+                <span aria-hidden="true" class="hb-arrow">→</span
+                >Automatic kerf for holes and outlines, overcut, perforated
+                cuts, cross-hatch and overscan
+              </li>
+              <li>
+                <span aria-hidden="true" class="hb-arrow">→</span>Min/max
+                power, M3/M4 and Air Assist (M8/M9)
+              </li>
+              <li>
+                <span aria-hidden="true" class="hb-arrow">→</span>Inner-first
+                ordering and minimal travel, with time and distance
+                estimates
+              </li>
+              <li>
+                <span aria-hidden="true" class="hb-arrow">→</span>Material
+                library and presets calculated for your machine's power
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 07 MACHINE & SAFETY -->
+        <section id="machine" class="hb-section">
+          <div class="hb-section-head hb-section-head--narrow">
+            <span class="hb-eyebrow">07 — Machine &amp; safety</span>
+            <h2 class="hb-h2">Nothing fires until it passes pre-flight.</h2>
+            <p class="hb-lede">
+              Plug in over USB, let Hazor Burn read your controller's
+              settings, and confirm everything in a dedicated workspace
+              before the beam turns on.
+            </p>
+          </div>
+          <div class="hb-machine-row">
+            <div class="hb-preflight">
+              <span class="hb-preflight-title">PRE-FLIGHT VALIDATOR</span>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Bed limits</span>
+                <span class="hb-check-code">$130 / $131</span>
+              </div>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Max feed rate</span>
+                <span class="hb-check-code">$110 / $111</span>
+              </div>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Laser mode</span>
+                <span class="hb-check-code">$32</span>
+              </div>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Axis direction</span>
+                <span class="hb-check-code">$23</span>
+              </div>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Alarm state</span>
+                <span class="hb-check-code">ALARM</span>
+              </div>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Homing</span>
+                <span class="hb-check-code">status</span>
+              </div>
+
+              <div class="hb-check-row">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12 5 5 9-10"></path>
+                </svg>
+                <span class="hb-check-label">Job origin</span>
+                <span class="hb-check-code">status</span>
+              </div>
+
+              <a class="hb-btn hb-btn--block" href="#download">Burn</a>
+            </div>
+            <div class="hb-machine-media">
+              <div class="hb-grid hb-grid--240">
+                <div class="hb-card hb-card--xs">
+                  <h3 class="hb-h3 hb-h3--xs">USB discovery</h3>
+                  <p class="hb-card-desc hb-card-desc--sm">
+                    Finds GRBL controllers on your serial ports and reads
+                    $I, $$, $30, $32 and $130/$131.
+                  </p>
+                </div>
+                <div class="hb-card hb-card--xs">
+                  <h3 class="hb-h3 hb-h3--xs">Positioning</h3>
+                  <p class="hb-card-desc hb-card-desc--sm">
+                    Start From, a 9-point Job Origin and Go To Position:
+                    click the bed to move the head.
+                  </p>
+                </div>
+                <div class="hb-card hb-card--xs">
+                  <h3 class="hb-h3 hb-h3--xs">Reliable streaming</h3>
+                  <p class="hb-card-desc hb-card-desc--sm">
+                    Constant-memory streaming and character counting keep
+                    large rasters flowing.
+                  </p>
+                </div>
+                <div class="hb-card hb-card--xs">
+                  <h3 class="hb-h3 hb-h3--xs">Stops on ALARM</h3>
+                  <p class="hb-card-desc hb-card-desc--sm">
+                    Any failure or ALARM during a job stops sending
+                    immediately.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section id="download" class="hb-cta">
+          <div class="hb-cta-inner">
+            <div aria-hidden="true" class="hb-cta-divider"></div>
+            <h2 class="hb-cta-title">Your next cut starts here.</h2>
+            <p class="hb-cta-sub">
+              Open source under GPL-3.0. Available for Linux (AppImage) and
+              Windows.
+            </p>
+            <div class="hb-actions">
+              <a
+                class="hb-btn hb-btn--lg"
+                href="https://github.com/rincolabs/hazor-burn/releases/download/v0.0.1-beta/HazorBurn-linux-x86_64-v0.0.1-beta.AppImage"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Download for Linux (AppImage)</a
+              >
+              <a
+                class="hb-btn hb-btn--lg"
+                href="https://github.com/rincolabs/hazor-burn/releases/download/v0.0.1-beta/HazorBurn-Windows-x64-v0.0.1-beta.zip"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Download for Windows</a
+              >
+              <a
+                class="hb-btn-ghost hb-btn-ghost--lg"
+                href="https://github.com/rincolabs/hazor-burn"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View source code</a
+              >
+            </div>
+            <span class="hb-cta-note">Requires a grbl 1.1 controller</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="hb-footer">
+        <div class="hb-footer-inner">
+          <span>Hazor Burn · GPL-3.0</span>
+          <div class="hb-footer-links">
+            <a
+              class="hb-footer-link"
+              href="https://github.com/rincolabs/hazor-burn#readme"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Documentation</a
+            >
+            <a
+              class="hb-footer-link"
+              href="https://github.com/rincolabs/hazor-burn"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Repository</a
+            >
+            <a
+              class="hb-footer-link"
+              href="https://github.com/rincolabs/hazor-burn/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../assets/js/app.js" defer></script>
+  </body>
+</html>
